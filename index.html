@@ -1,0 +1,2170 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Софья Буланова — Сайты, приложения и ИИ-агенты для бизнеса</title>
+  <meta name="description" content="Создаю сайты, приложения и ИИ-автоматизации для стартапов и малого бизнеса. Фиксированная цена, прозрачный процесс, результат за 2–4 недели." />
+  <meta property="og:title" content="Софья Буланова — Цифровой мастер" />
+  <meta property="og:description" content="Сайты, приложения и ИИ-агенты для бизнеса" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ===== RESET & BASE ===== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; font-size: 16px; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #080808;
+      color: #F0F0F0;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+    a { text-decoration: none; color: inherit; }
+    ul { list-style: none; }
+    img { max-width: 100%; display: block; }
+    button { cursor: pointer; font-family: inherit; border: none; background: none; }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+
+    /* ===== CSS VARIABLES ===== */
+    :root {
+      --bg: #080808;
+      --bg-2: #0d0d0d;
+      --accent: #7000FF;
+      --accent-2: #00D9FF;
+      --text: #F0F0F0;
+      --muted: #888888;
+      --border: rgba(255,255,255,0.08);
+      --border-hover: rgba(112,0,255,0.35);
+      --card-bg: rgba(255,255,255,0.03);
+      --radius: 16px;
+      --radius-sm: 8px;
+      --transition: 0.3s cubic-bezier(0.4,0,0.2,1);
+      --max-w: 1200px;
+      --px: clamp(20px, 5vw, 80px);
+    }
+
+    /* ===== GRAIN OVERLAY ===== */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 9999;
+      opacity: 0.045;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+      background-size: 200px 200px;
+    }
+
+    /* ===== GRID OVERLAY ===== */
+    .grid-overlay {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+      background-size: 60px 60px;
+      opacity: 0;
+      transition: opacity 0.5s;
+    }
+
+    /* ===== SCROLL REVEAL ===== */
+    .reveal {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 0.7s cubic-bezier(0.4,0,0.2,1), transform 0.7s cubic-bezier(0.4,0,0.2,1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+    .reveal-delay-4 { transition-delay: 0.4s; }
+
+    /* ===== TYPOGRAPHY ===== */
+    .label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent-2);
+    }
+    .gradient-text {
+      background: linear-gradient(135deg, #a855f7, #7000FF, #00D9FF);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .section-title {
+      font-size: clamp(32px, 4vw, 52px);
+      font-weight: 700;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+    }
+    .section-sub {
+      font-size: 17px;
+      color: var(--muted);
+      max-width: 560px;
+      line-height: 1.7;
+    }
+
+    /* ===== LAYOUT ===== */
+    .container {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 var(--px);
+    }
+    .section {
+      padding: clamp(80px, 10vw, 130px) 0;
+    }
+    .section-alt { background: var(--bg-2); }
+    .section-header {
+      margin-bottom: 60px;
+    }
+    .section-header .label { margin-bottom: 16px; display: block; }
+    .section-header .section-sub { margin-top: 16px; }
+
+    /* ===== BUTTONS ===== */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 14px 28px;
+      border-radius: var(--radius-sm);
+      font-size: 15px;
+      font-weight: 600;
+      transition: var(--transition);
+      white-space: nowrap;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, #7000FF, #a855f7);
+      color: #fff;
+      box-shadow: 0 0 0 rgba(112,0,255,0);
+    }
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 30px rgba(112,0,255,0.4);
+    }
+    .btn-secondary {
+      background: transparent;
+      border: 1px solid rgba(255,255,255,0.18);
+      color: var(--text);
+    }
+    .btn-secondary:hover {
+      border-color: var(--accent);
+      color: #fff;
+      transform: translateY(-2px);
+    }
+    .btn-ghost {
+      color: var(--accent-2);
+      font-size: 14px;
+      font-weight: 500;
+      padding: 0;
+      gap: 6px;
+    }
+    .btn-ghost:hover { gap: 10px; }
+    .cta-reducer {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 10px;
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    /* ===== GLASS CARD ===== */
+    .glass-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(12px);
+      border-radius: var(--radius);
+      transition: border-color var(--transition), transform var(--transition), box-shadow var(--transition);
+    }
+    .glass-card:hover {
+      border-color: var(--border-hover);
+      transform: translateY(-5px);
+      box-shadow: 0 20px 60px rgba(112,0,255,0.12);
+    }
+
+    /* ===== NAVIGATION ===== */
+    .nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      padding: 0 var(--px);
+      height: 68px;
+      display: flex;
+      align-items: center;
+      transition: background var(--transition), backdrop-filter var(--transition), border-color var(--transition);
+      border-bottom: 1px solid transparent;
+    }
+    .nav.scrolled {
+      background: rgba(8,8,8,0.85);
+      backdrop-filter: blur(20px);
+      border-bottom-color: var(--border);
+    }
+    .nav-inner {
+      max-width: var(--max-w);
+      width: 100%;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .nav-logo {
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+    .nav-logo span { color: var(--accent); }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 36px;
+    }
+    .nav-links a {
+      font-size: 14px;
+      color: var(--muted);
+      transition: color var(--transition);
+    }
+    .nav-links a:hover { color: var(--text); }
+    .nav-cta { padding: 10px 20px; font-size: 14px; }
+    .nav-burger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 4px;
+    }
+    .nav-burger span {
+      display: block;
+      width: 22px;
+      height: 2px;
+      background: var(--text);
+      border-radius: 2px;
+      transition: var(--transition);
+    }
+    .nav-burger.open span:nth-child(1) { transform: rotate(45deg) translate(5px, 5px); }
+    .nav-burger.open span:nth-child(2) { opacity: 0; }
+    .nav-burger.open span:nth-child(3) { transform: rotate(-45deg) translate(5px, -5px); }
+
+    /* Mobile menu */
+    .nav-mobile {
+      position: fixed;
+      top: 68px;
+      left: 0;
+      right: 0;
+      background: rgba(8,8,8,0.97);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+      padding: 24px var(--px) 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      z-index: 999;
+      transform: translateY(-120%);
+      transition: transform 0.35s cubic-bezier(0.4,0,0.2,1);
+    }
+    .nav-mobile.open { transform: translateY(0); }
+    .nav-mobile a {
+      font-size: 18px;
+      font-weight: 500;
+      color: var(--muted);
+      transition: color var(--transition);
+      padding: 6px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-mobile a:hover { color: var(--text); }
+    .nav-mobile .btn { align-self: flex-start; margin-top: 8px; }
+
+    /* ===== HERO ===== */
+    .hero {
+      min-height: 100svh;
+      display: flex;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+      padding-top: 68px;
+    }
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse at 15% 55%, rgba(112,0,255,0.28) 0%, transparent 55%),
+        radial-gradient(ellipse at 82% 18%, rgba(0,217,255,0.18) 0%, transparent 50%),
+        radial-gradient(ellipse at 65% 80%, rgba(168,85,247,0.12) 0%, transparent 45%),
+        #080808;
+      animation: hero-pulse 12s ease-in-out infinite alternate;
+    }
+    @keyframes hero-pulse {
+      0%   { opacity: 0.9; }
+      100% { opacity: 1; }
+    }
+    .hero-grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+      background-size: 60px 60px;
+    }
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      max-width: 780px;
+    }
+    .hero-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 28px;
+      opacity: 0;
+      animation: fadeUp 0.6s ease forwards 0.2s;
+    }
+    .hero-label-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #00D9FF;
+      animation: pulse-dot 2s ease-in-out infinite;
+    }
+    @keyframes pulse-dot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.5; transform: scale(0.8); }
+    }
+    .hero-title {
+      font-size: clamp(44px, 6.5vw, 90px);
+      font-weight: 800;
+      line-height: 1.05;
+      letter-spacing: -0.03em;
+      margin-bottom: 28px;
+    }
+    .hero-title .word {
+      display: inline-block;
+      overflow: hidden;
+      vertical-align: bottom;
+    }
+    .hero-title .word-inner {
+      display: inline-block;
+      transform: translateY(110%);
+      animation: slideUp 0.7s cubic-bezier(0.4,0,0.2,1) forwards;
+    }
+    .hero-title .word:nth-child(1) .word-inner { animation-delay: 0.3s; }
+    .hero-title .word:nth-child(2) .word-inner { animation-delay: 0.42s; }
+    .hero-title .word:nth-child(3) .word-inner { animation-delay: 0.54s; }
+    .hero-title .word:nth-child(4) .word-inner { animation-delay: 0.66s; }
+    .hero-title .word:nth-child(5) .word-inner { animation-delay: 0.78s; }
+    .hero-title .word:nth-child(6) .word-inner { animation-delay: 0.90s; }
+    .hero-title .word:nth-child(7) .word-inner { animation-delay: 1.02s; }
+    @keyframes slideUp {
+      to { transform: translateY(0); }
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .hero-sub {
+      font-size: clamp(16px, 1.8vw, 20px);
+      color: var(--muted);
+      max-width: 560px;
+      line-height: 1.7;
+      margin-bottom: 40px;
+      opacity: 0;
+      animation: fadeUp 0.6s ease forwards 1.1s;
+    }
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 40px;
+      opacity: 0;
+      animation: fadeUp 0.6s ease forwards 1.25s;
+    }
+    .hero-proof {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      font-size: 13px;
+      color: var(--muted);
+      opacity: 0;
+      animation: fadeUp 0.6s ease forwards 1.4s;
+    }
+    .hero-proof .stars { color: #f59e0b; letter-spacing: 2px; }
+    .hero-proof-sep { color: rgba(255,255,255,0.2); }
+
+    /* ===== TRUST BAR ===== */
+    .trustbar {
+      padding: 60px 0;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .trustbar-stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 32px;
+      text-align: center;
+      margin-bottom: 48px;
+    }
+    .stat-number {
+      font-size: clamp(36px, 4vw, 52px);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1;
+      background: linear-gradient(135deg, #fff, rgba(255,255,255,0.7));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .stat-label {
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 8px;
+      line-height: 1.5;
+    }
+    .marquee-wrap {
+      overflow: hidden;
+      mask-image: linear-gradient(90deg, transparent, black 10%, black 90%, transparent);
+      -webkit-mask-image: linear-gradient(90deg, transparent, black 10%, black 90%, transparent);
+    }
+    .marquee-track {
+      display: flex;
+      gap: 0;
+      width: max-content;
+      animation: marquee 28s linear infinite;
+    }
+    .marquee-track:hover { animation-play-state: paused; }
+    @keyframes marquee {
+      from { transform: translateX(0); }
+      to   { transform: translateX(-50%); }
+    }
+    .marquee-item {
+      padding: 0 28px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      color: rgba(255,255,255,0.35);
+      letter-spacing: 0.06em;
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      white-space: nowrap;
+    }
+    .marquee-item::after {
+      content: '·';
+      color: var(--accent);
+      font-size: 18px;
+    }
+
+    /* ===== SERVICES ===== */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    .service-card {
+      padding: 36px 32px;
+      position: relative;
+      overflow: hidden;
+    }
+    .service-card.featured {
+      border-color: rgba(112,0,255,0.3);
+      background: rgba(112,0,255,0.06);
+    }
+    .service-card.featured::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, #7000FF, #00D9FF);
+    }
+    .service-badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 20px;
+      font-size: 11px;
+      font-weight: 600;
+      font-family: 'JetBrains Mono', monospace;
+      background: rgba(112,0,255,0.2);
+      border: 1px solid rgba(112,0,255,0.4);
+      color: #a855f7;
+      margin-bottom: 20px;
+      letter-spacing: 0.05em;
+    }
+    .service-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 20px;
+      font-size: 22px;
+    }
+    .service-title {
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 8px;
+      letter-spacing: -0.01em;
+    }
+    .service-tagline {
+      font-size: 13px;
+      color: var(--accent-2);
+      font-style: italic;
+      margin-bottom: 14px;
+      font-family: 'JetBrains Mono', monospace;
+    }
+    .service-desc {
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.7;
+      margin-bottom: 20px;
+    }
+    .service-features {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 28px;
+    }
+    .service-feature {
+      font-size: 13px;
+      color: rgba(255,255,255,0.7);
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+    .service-feature::before {
+      content: '✓';
+      color: var(--accent-2);
+      font-weight: 700;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+    .service-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .service-price {
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .service-price strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+    .services-note {
+      text-align: center;
+      margin-top: 40px;
+      font-size: 15px;
+      color: var(--muted);
+    }
+    .services-note a { color: var(--accent-2); text-decoration: underline; text-underline-offset: 3px; }
+
+    /* ===== PORTFOLIO ===== */
+    .filter-tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 40px;
+    }
+    .filter-tab {
+      padding: 8px 18px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 500;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      cursor: pointer;
+      transition: var(--transition);
+      background: transparent;
+    }
+    .filter-tab:hover { border-color: var(--accent); color: var(--text); }
+    .filter-tab.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 20px;
+    }
+    .project-card {
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      cursor: pointer;
+      transition: border-color var(--transition), transform var(--transition), box-shadow var(--transition);
+      background: var(--card-bg);
+      display: flex;
+      flex-direction: column;
+    }
+    .project-card:hover {
+      border-color: var(--border-hover);
+      transform: translateY(-4px);
+      box-shadow: 0 20px 60px rgba(112,0,255,0.12);
+    }
+    .project-card--featured { grid-column: span 7; }
+    .project-card--normal  { grid-column: span 5; }
+    .project-card--small   { grid-column: span 4; }
+    .project-thumb {
+      aspect-ratio: 16/9;
+      overflow: hidden;
+      position: relative;
+    }
+    .project-thumb-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+    .project-card:hover .project-thumb-img { transform: scale(1.04); }
+    .project-thumb-placeholder {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 40px;
+      position: relative;
+    }
+    .project-body { padding: 22px 24px 24px; flex: 1; display: flex; flex-direction: column; }
+    .project-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .project-tag {
+      padding: 3px 10px;
+      border-radius: 20px;
+      font-size: 11px;
+      font-weight: 600;
+      font-family: 'JetBrains Mono', monospace;
+      letter-spacing: 0.04em;
+    }
+    .tag-ai    { background: rgba(112,0,255,0.2); color: #a855f7; border: 1px solid rgba(112,0,255,0.3); }
+    .tag-web   { background: rgba(0,217,255,0.12); color: #00D9FF; border: 1px solid rgba(0,217,255,0.25); }
+    .tag-app   { background: rgba(249,115,22,0.15); color: #fb923c; border: 1px solid rgba(249,115,22,0.25); }
+    .project-year { font-size: 12px; color: var(--muted); margin-left: auto; }
+    .project-title { font-size: 16px; font-weight: 700; margin-bottom: 6px; line-height: 1.3; }
+    .project-desc  { font-size: 13px; color: var(--muted); margin-bottom: 14px; line-height: 1.6; }
+    .project-result {
+      font-size: 12px;
+      color: var(--accent-2);
+      font-family: 'JetBrains Mono', monospace;
+      padding: 8px 12px;
+      background: rgba(0,217,255,0.07);
+      border-radius: 6px;
+      border: 1px solid rgba(0,217,255,0.15);
+      margin-bottom: 16px;
+    }
+    .project-links { display: flex; gap: 12px; margin-top: auto; }
+    .project-link {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--muted);
+      transition: color var(--transition);
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .project-link:hover { color: var(--accent-2); }
+
+    /* Featured case */
+    .featured-case {
+      margin-top: 60px;
+      border-radius: var(--radius);
+      border: 1px solid rgba(112,0,255,0.25);
+      background: rgba(112,0,255,0.04);
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+    .featured-case-visual {
+      background: linear-gradient(135deg, #1a0033, #0a0020);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 400px;
+      position: relative;
+      overflow: hidden;
+    }
+    .featured-case-visual::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 40% 40%, rgba(112,0,255,0.4), transparent 60%),
+        radial-gradient(circle at 70% 70%, rgba(0,217,255,0.2), transparent 50%);
+    }
+    .case-mock {
+      position: relative;
+      z-index: 1;
+      font-size: 80px;
+      filter: drop-shadow(0 0 40px rgba(112,0,255,0.6));
+    }
+    .featured-case-content { padding: 44px 44px; }
+    .featured-case-content .label { margin-bottom: 16px; display: block; }
+    .featured-case-content h3 {
+      font-size: clamp(22px, 2.5vw, 30px);
+      font-weight: 700;
+      margin-bottom: 20px;
+      line-height: 1.25;
+    }
+    .case-block { margin-bottom: 20px; }
+    .case-block-title {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--muted);
+      margin-bottom: 6px;
+      font-family: 'JetBrains Mono', monospace;
+    }
+    .case-block p { font-size: 14px; color: rgba(255,255,255,0.75); line-height: 1.7; }
+    .case-stats {
+      display: flex;
+      gap: 24px;
+      margin: 28px 0;
+      padding: 20px;
+      border-radius: var(--radius-sm);
+      background: rgba(255,255,255,0.04);
+      border: 1px solid var(--border);
+    }
+    .case-stat { text-align: center; }
+    .case-stat-num {
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      background: linear-gradient(135deg, #a855f7, #00D9FF);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .case-stat-label { font-size: 11px; color: var(--muted); margin-top: 4px; }
+    .case-quote {
+      font-size: 13px;
+      font-style: italic;
+      color: rgba(255,255,255,0.6);
+      padding: 16px;
+      border-left: 2px solid var(--accent);
+      margin-bottom: 24px;
+      line-height: 1.7;
+    }
+    .case-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+
+    /* ===== PROCESS ===== */
+    .process-steps {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0;
+      position: relative;
+      margin-bottom: 60px;
+    }
+    .process-steps::before {
+      content: '';
+      position: absolute;
+      top: 28px;
+      left: calc(12.5% + 20px);
+      right: calc(12.5% + 20px);
+      height: 1px;
+      background: linear-gradient(90deg, var(--accent), rgba(112,0,255,0.2));
+      z-index: 0;
+    }
+    .process-step {
+      padding: 0 20px;
+      text-align: center;
+      position: relative;
+      z-index: 1;
+    }
+    .process-num {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      border: 2px solid var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 20px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--accent-2);
+      background: var(--bg);
+      transition: var(--transition);
+    }
+    .process-step:hover .process-num {
+      background: var(--accent);
+      color: #fff;
+      transform: scale(1.1);
+    }
+    .process-step-title { font-size: 16px; font-weight: 700; margin-bottom: 10px; }
+    .process-step-desc  { font-size: 13px; color: var(--muted); line-height: 1.7; margin-bottom: 12px; }
+    .process-step-badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 20px;
+      font-size: 11px;
+      font-family: 'JetBrains Mono', monospace;
+      background: rgba(0,217,255,0.1);
+      border: 1px solid rgba(0,217,255,0.2);
+      color: var(--accent-2);
+    }
+    .process-cta {
+      text-align: center;
+    }
+    .process-cta p { color: var(--muted); font-size: 14px; margin-bottom: 24px; }
+
+    /* ===== ABOUT ===== */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.4fr;
+      gap: 80px;
+      align-items: center;
+    }
+    .about-photo-wrap { position: relative; }
+    .about-photo {
+      width: 100%;
+      aspect-ratio: 3/4;
+      max-width: 360px;
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      position: relative;
+    }
+    .about-photo-placeholder {
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, #1a0033, #0d0d1a);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 80px;
+    }
+    .about-photo::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to bottom, transparent 60%, rgba(112,0,255,0.15));
+      pointer-events: none;
+    }
+    .about-stats {
+      margin-top: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .about-stat-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 13px;
+    }
+    .about-stat-key {
+      color: var(--muted);
+      min-width: 100px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      padding-top: 1px;
+    }
+    .about-stat-val { color: var(--text); font-weight: 500; }
+    .about-text .label { margin-bottom: 16px; display: block; }
+    .about-text h2 { font-size: clamp(32px, 4vw, 48px); font-weight: 700; margin-bottom: 24px; letter-spacing: -0.02em; }
+    .about-text p { font-size: 16px; color: rgba(255,255,255,0.72); line-height: 1.8; margin-bottom: 18px; }
+    .about-text .btn { margin-top: 8px; }
+
+    /* ===== TESTIMONIALS ===== */
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    .testimonial-card {
+      padding: 32px 28px;
+      display: flex;
+      flex-direction: column;
+    }
+    .testimonial-stars { color: #f59e0b; letter-spacing: 3px; font-size: 14px; margin-bottom: 20px; }
+    .testimonial-text {
+      font-size: 15px;
+      color: rgba(255,255,255,0.75);
+      line-height: 1.75;
+      flex: 1;
+      margin-bottom: 28px;
+      font-style: italic;
+    }
+    .testimonial-author {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .testimonial-avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 16px;
+      color: #fff;
+      flex-shrink: 0;
+    }
+    .testimonial-name { font-size: 14px; font-weight: 600; }
+    .testimonial-role { font-size: 12px; color: var(--muted); margin-top: 2px; }
+    .testimonial-tag {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-size: 10px;
+      font-family: 'JetBrains Mono', monospace;
+      letter-spacing: 0.04em;
+      margin-top: 6px;
+      background: rgba(112,0,255,0.15);
+      color: #a855f7;
+      border: 1px solid rgba(112,0,255,0.25);
+    }
+
+    /* ===== FAQ ===== */
+    .faq-list { max-width: 780px; margin: 0 auto; }
+    .faq-item {
+      border-bottom: 1px solid var(--border);
+    }
+    .faq-question {
+      width: 100%;
+      text-align: left;
+      padding: 22px 0;
+      font-size: 16px;
+      font-weight: 500;
+      color: var(--text);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      transition: color var(--transition);
+      background: none;
+      border: none;
+    }
+    .faq-question:hover { color: var(--accent-2); }
+    .faq-icon {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 16px;
+      transition: var(--transition);
+      color: var(--muted);
+    }
+    .faq-item.open .faq-icon {
+      transform: rotate(45deg);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .faq-answer {
+      font-size: 15px;
+      color: var(--muted);
+      line-height: 1.8;
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.4s cubic-bezier(0.4,0,0.2,1), padding 0.4s;
+      padding-bottom: 0;
+    }
+    .faq-answer-inner { padding-bottom: 24px; }
+    .faq-item.open .faq-answer { max-height: 300px; }
+
+    /* ===== CTA SECTION ===== */
+    .cta-section {
+      position: relative;
+      overflow: hidden;
+    }
+    .cta-section::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse at 50% 0%, rgba(112,0,255,0.2), transparent 65%);
+      pointer-events: none;
+    }
+    .cta-inner {
+      position: relative;
+      text-align: center;
+      max-width: 680px;
+      margin: 0 auto;
+    }
+    .cta-inner .label { margin-bottom: 20px; display: block; }
+    .cta-inner h2 { font-size: clamp(28px, 4vw, 48px); font-weight: 700; margin-bottom: 16px; line-height: 1.2; letter-spacing: -0.02em; }
+    .cta-inner .section-sub { margin: 0 auto 44px; text-align: center; }
+    .cta-columns {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      gap: 40px;
+      align-items: start;
+      text-align: left;
+    }
+    .cta-col-title {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      font-family: 'JetBrains Mono', monospace;
+      margin-bottom: 16px;
+    }
+    .cta-btn-wrap { text-align: center; }
+    .cta-btn-wrap .btn { width: 100%; justify-content: center; font-size: 16px; padding: 16px; }
+    .cta-divider {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      padding-top: 24px;
+    }
+    .cta-divider-line { flex: 1; width: 1px; height: 60px; background: var(--border); }
+    .cta-divider span { font-size: 12px; color: var(--muted); font-family: 'JetBrains Mono', monospace; }
+    .cta-form { display: flex; flex-direction: column; gap: 12px; }
+    .cta-form input, .cta-form textarea {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: var(--radius-sm);
+      color: var(--text);
+      padding: 12px 16px;
+      font-size: 14px;
+      font-family: inherit;
+      transition: border-color var(--transition);
+      resize: none;
+      outline: none;
+    }
+    .cta-form input:focus, .cta-form textarea:focus { border-color: var(--accent); }
+    .cta-form input::placeholder, .cta-form textarea::placeholder { color: var(--muted); }
+    .cta-form .btn { justify-content: center; }
+    .cta-contacts {
+      margin-top: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-size: 14px;
+      color: var(--muted);
+      flex-wrap: wrap;
+    }
+    .cta-contacts a { color: var(--accent-2); transition: color var(--transition); }
+    .cta-contacts a:hover { color: #fff; }
+    .cta-proof {
+      margin-top: 48px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .cta-proof-item {
+      font-size: 13px;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .cta-proof-item::before { content: '✓'; color: var(--accent-2); font-size: 12px; }
+    .form-success {
+      display: none;
+      text-align: center;
+      padding: 24px;
+      border-radius: var(--radius-sm);
+      background: rgba(0,217,255,0.08);
+      border: 1px solid rgba(0,217,255,0.2);
+    }
+    .form-success p { color: var(--accent-2); font-size: 15px; }
+
+    /* ===== FOOTER ===== */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 60px 0 40px;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr;
+      gap: 60px;
+      margin-bottom: 48px;
+    }
+    .footer-brand-name { font-size: 17px; font-weight: 700; margin-bottom: 6px; }
+    .footer-brand-name span { color: var(--accent); }
+    .footer-brand-desc { font-size: 13px; color: var(--muted); line-height: 1.7; }
+    .footer-col-title {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--muted);
+      font-family: 'JetBrains Mono', monospace;
+      margin-bottom: 16px;
+    }
+    .footer-links { display: flex; flex-direction: column; gap: 10px; }
+    .footer-links a { font-size: 14px; color: rgba(255,255,255,0.55); transition: color var(--transition); }
+    .footer-links a:hover { color: var(--text); }
+    .footer-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 28px;
+      border-top: 1px solid var(--border);
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .footer-copy { font-size: 13px; color: var(--muted); }
+    .footer-social {
+      display: flex;
+      gap: 16px;
+    }
+    .footer-social a {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      transition: var(--transition);
+      color: var(--muted);
+    }
+    .footer-social a:hover { border-color: var(--accent); color: var(--text); transform: translateY(-2px); }
+
+    /* ===== SCROLL TO TOP ===== */
+    .scroll-top {
+      position: fixed;
+      bottom: 28px;
+      right: 28px;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #7000FF, #a855f7);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      z-index: 500;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: var(--transition);
+      border: none;
+      color: #fff;
+      font-size: 18px;
+    }
+    .scroll-top.visible { opacity: 1; transform: translateY(0); }
+    .scroll-top:hover { transform: translateY(-3px); box-shadow: 0 8px 24px rgba(112,0,255,0.5); }
+
+    /* ===== PLACEHOLDER COLORS ===== */
+    .ph-1 { background: linear-gradient(135deg, #1a0040, #0d0020, #0a1a3a); }
+    .ph-2 { background: linear-gradient(135deg, #003020, #001a10, #0a2030); }
+    .ph-3 { background: linear-gradient(135deg, #0a0020, #200040, #00103a); }
+    .ph-4 { background: linear-gradient(135deg, #2a1000, #1a0800, #0a0a20); }
+    .ph-5 { background: linear-gradient(135deg, #001030, #100020, #002020); }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 1024px) {
+      .services-grid { grid-template-columns: 1fr 1fr; }
+      .service-card.featured { grid-column: span 2; }
+      .process-steps { grid-template-columns: repeat(2, 1fr); gap: 40px; }
+      .process-steps::before { display: none; }
+      .featured-case { grid-template-columns: 1fr; }
+      .featured-case-visual { min-height: 260px; }
+      .about-grid { grid-template-columns: 1fr; gap: 48px; }
+      .about-photo { max-width: 280px; }
+      .project-card--featured { grid-column: span 12; }
+      .project-card--normal  { grid-column: span 6; }
+      .project-card--small   { grid-column: span 6; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 768px) {
+      :root { --px: 20px; }
+      .nav-links, .nav-cta { display: none; }
+      .nav-burger { display: flex; }
+      .trustbar-stats { grid-template-columns: repeat(2, 1fr); gap: 24px; }
+      .services-grid { grid-template-columns: 1fr; }
+      .service-card.featured { grid-column: span 1; }
+      .testimonials-grid { grid-template-columns: 1fr; }
+      .cta-columns { grid-template-columns: 1fr; }
+      .cta-divider { flex-direction: row; }
+      .cta-divider-line { width: 60px; height: 1px; flex: 0; }
+      .footer-grid { grid-template-columns: 1fr; gap: 36px; }
+      .footer-bottom { flex-direction: column; align-items: flex-start; }
+      .project-card--normal  { grid-column: span 12; }
+      .project-card--small   { grid-column: span 12; }
+      .process-steps { grid-template-columns: 1fr; gap: 32px; }
+    }
+
+    @media (max-width: 480px) {
+      .hero-actions { flex-direction: column; align-items: flex-start; }
+      .hero-actions .btn { width: 100%; justify-content: center; }
+      .featured-case-content { padding: 28px 24px; }
+      .case-stats { flex-direction: column; gap: 16px; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- GRAIN + GRID -->
+  <div class="grid-overlay" id="gridOverlay" aria-hidden="true"></div>
+
+  <!-- ===== NAVIGATION ===== -->
+  <nav class="nav" id="navbar" role="navigation">
+    <div class="nav-inner">
+      <a href="#hero" class="nav-logo">СБ<span>.</span></a>
+      <ul class="nav-links" role="list">
+        <li><a href="#services">Услуги</a></li>
+        <li><a href="#portfolio">Работы</a></li>
+        <li><a href="#about">Обо мне</a></li>
+      </ul>
+      <a href="#contact" class="btn btn-primary nav-cta">Обсудить проект</a>
+      <button class="nav-burger" id="burgerBtn" aria-label="Меню" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Mobile menu -->
+  <div class="nav-mobile" id="mobileMenu" role="dialog" aria-label="Мобильное меню">
+    <a href="#services" class="mobile-link">Услуги</a>
+    <a href="#portfolio" class="mobile-link">Работы</a>
+    <a href="#about" class="mobile-link">Обо мне</a>
+    <a href="#contact" class="btn btn-primary">Обсудить проект</a>
+  </div>
+
+  <main>
+
+    <!-- ===== HERO ===== -->
+    <section class="hero section" id="hero" aria-labelledby="hero-title">
+      <div class="hero-bg" aria-hidden="true"></div>
+      <div class="hero-grid" aria-hidden="true"></div>
+      <div class="container">
+        <div class="hero-content">
+
+          <div class="hero-label label">
+            <span class="hero-label-dot" aria-hidden="true"></span>
+            Доступна для новых проектов
+          </div>
+
+          <h1 class="hero-title" id="hero-title">
+            <span class="word"><span class="word-inner">Сайты,</span></span>&nbsp;
+            <span class="word"><span class="word-inner">приложения</span></span>&nbsp;
+            <span class="word"><span class="word-inner">и</span></span>&nbsp;<span class="word"><span class="word-inner gradient-text">ИИ-агенты,</span></span><br>
+            <span class="word"><span class="word-inner">которые</span></span>&nbsp;
+            <span class="word"><span class="word-inner">растят</span></span>&nbsp;
+            <span class="word"><span class="word-inner">бизнес</span></span>
+          </h1>
+
+          <p class="hero-sub">
+            Помогаю стартапам и малому бизнесу запускать цифровые продукты&nbsp;—
+            от идеи до результата
+          </p>
+
+          <div class="hero-actions">
+            <a href="#contact" class="btn btn-primary">Обсудить проект →</a>
+            <a href="#portfolio" class="btn btn-secondary">Посмотреть работы ↓</a>
+          </div>
+
+          <div class="hero-proof">
+            <span class="stars">★★★★★</span>
+            <span class="hero-proof-sep">·</span>
+            <span>12+ проектов</span>
+            <span class="hero-proof-sep">·</span>
+            <span>100% в срок</span>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== TRUST BAR ===== -->
+    <section class="trustbar" aria-label="Статистика">
+      <div class="container">
+        <div class="trustbar-stats">
+          <div class="reveal">
+            <div class="stat-number" data-count="12">0</div>
+            <div class="stat-label">Проектов<br>запущено</div>
+          </div>
+          <div class="reveal reveal-delay-1">
+            <div class="stat-number">5+</div>
+            <div class="stat-label">Лет опыта<br>в разработке</div>
+          </div>
+          <div class="reveal reveal-delay-2">
+            <div class="stat-number">100%</div>
+            <div class="stat-label">Проектов<br>в срок</div>
+          </div>
+          <div class="reveal reveal-delay-3">
+            <div class="stat-number">24ч</div>
+            <div class="stat-label">Время ответа<br>на запрос</div>
+          </div>
+        </div>
+
+        <div class="marquee-wrap" aria-hidden="true">
+          <div class="marquee-track">
+            <div class="marquee-item">React</div>
+            <div class="marquee-item">Next.js</div>
+            <div class="marquee-item">Python</div>
+            <div class="marquee-item">OpenAI API</div>
+            <div class="marquee-item">n8n</div>
+            <div class="marquee-item">LangChain</div>
+            <div class="marquee-item">Supabase</div>
+            <div class="marquee-item">FastAPI</div>
+            <div class="marquee-item">TailwindCSS</div>
+            <div class="marquee-item">Telegram Bot API</div>
+            <div class="marquee-item">PostgreSQL</div>
+            <div class="marquee-item">Anthropic Claude</div>
+            <!-- дублируем для бесшовности -->
+            <div class="marquee-item">React</div>
+            <div class="marquee-item">Next.js</div>
+            <div class="marquee-item">Python</div>
+            <div class="marquee-item">OpenAI API</div>
+            <div class="marquee-item">n8n</div>
+            <div class="marquee-item">LangChain</div>
+            <div class="marquee-item">Supabase</div>
+            <div class="marquee-item">FastAPI</div>
+            <div class="marquee-item">TailwindCSS</div>
+            <div class="marquee-item">Telegram Bot API</div>
+            <div class="marquee-item">PostgreSQL</div>
+            <div class="marquee-item">Anthropic Claude</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== SERVICES ===== -->
+    <section class="section section-alt" id="services" aria-labelledby="services-title">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="label">01 · Услуги</span>
+          <h2 class="section-title" id="services-title">Что я строю</h2>
+          <p class="section-sub">Три направления — один специалист. Можно объединить в единый продукт.</p>
+        </div>
+
+        <div class="services-grid">
+          <!-- Card 1 -->
+          <div class="glass-card service-card reveal reveal-delay-1">
+            <div class="service-icon" aria-hidden="true">🌐</div>
+            <h3 class="service-title">Веб-разработка</h3>
+            <p class="service-tagline">"Сайты, которые работают так же усердно, как вы"</p>
+            <p class="service-desc">
+              Кастомные, быстрые сайты, заточенные на конверсию.
+              От лендингов до полноценных платформ — каждый элемент осмысленный.
+            </p>
+            <ul class="service-features" aria-label="Что включено">
+              <li class="service-feature">Конверсия 2–5× выше среднего</li>
+              <li class="service-feature">Адаптивный дизайн на любом устройстве</li>
+              <li class="service-feature">SEO с первого дня · Загрузка &lt; 2 сек</li>
+            </ul>
+            <div class="service-footer">
+              <div class="service-price">от <strong>500 $</strong> · 2–3 недели</div>
+              <a href="#contact" class="btn-ghost btn">Обсудить →</a>
+            </div>
+          </div>
+
+          <!-- Card 2 -->
+          <div class="glass-card service-card reveal reveal-delay-2">
+            <div class="service-icon" aria-hidden="true">📱</div>
+            <h3 class="service-title">Приложения</h3>
+            <p class="service-tagline">"Приложения, которыми хочется пользоваться"</p>
+            <p class="service-desc">
+              Весь цикл: от концепции и UX до запуска и итераций.
+              Заточено под пользователей, а не под список фич.
+            </p>
+            <ul class="service-features" aria-label="Что включено">
+              <li class="service-feature">MVP за 3–4 недели</li>
+              <li class="service-feature">Масштабируемая архитектура</li>
+              <li class="service-feature">Дизайн + разработка под ключ</li>
+            </ul>
+            <div class="service-footer">
+              <div class="service-price">от <strong>2 000 $</strong> · 3–6 недель</div>
+              <a href="#contact" class="btn-ghost btn">Обсудить →</a>
+            </div>
+          </div>
+
+          <!-- Card 3 — Featured -->
+          <div class="glass-card service-card featured reveal reveal-delay-3">
+            <span class="service-badge">🔥 Горячее направление</span>
+            <div class="service-icon" aria-hidden="true">🤖</div>
+            <h3 class="service-title">ИИ-агенты</h3>
+            <p class="service-tagline">"ИИ берёт рутину — вы занимаетесь важным"</p>
+            <p class="service-desc">
+              Кастомные ИИ-агенты и workflow-автоматизации,
+              которые экономят команде часы каждую неделю.
+            </p>
+            <ul class="service-features" aria-label="Что включено">
+              <li class="service-feature">Ассистенты и чатботы под задачи бизнеса</li>
+              <li class="service-feature">Автоматизация: данные, отчёты, лиды</li>
+              <li class="service-feature">Интеграция с CRM, email, Slack, Telegram</li>
+            </ul>
+            <div class="service-footer">
+              <div class="service-price">от <strong>800 $</strong> · 1–4 недели</div>
+              <a href="#contact" class="btn-ghost btn">Обсудить →</a>
+            </div>
+          </div>
+        </div>
+
+        <p class="services-note reveal">
+          Все три услуги можно объединить в единый цифровой продукт.&nbsp;
+          <a href="#contact">Узнать как →</a>
+        </p>
+      </div>
+    </section>
+
+    <!-- ===== PORTFOLIO ===== -->
+    <section class="section" id="portfolio" aria-labelledby="portfolio-title">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="label">02 · Работы</span>
+          <h2 class="section-title" id="portfolio-title">Избранные проекты</h2>
+          <p class="section-sub">Результаты, которые видны в цифрах, а не только в пикселях.</p>
+        </div>
+
+        <!-- Filter tabs -->
+        <div class="filter-tabs reveal" role="tablist" aria-label="Фильтр проектов">
+          <button class="filter-tab active" data-filter="all" role="tab" aria-selected="true">Все</button>
+          <button class="filter-tab" data-filter="web" role="tab" aria-selected="false">Сайты</button>
+          <button class="filter-tab" data-filter="app" role="tab" aria-selected="false">Приложения</button>
+          <button class="filter-tab" data-filter="ai" role="tab" aria-selected="false">ИИ-агенты</button>
+        </div>
+
+        <div class="projects-grid" id="projectsGrid">
+          <!-- Project 1 — Featured -->
+          <article class="project-card project-card--featured reveal" data-category="ai web">
+            <div class="project-thumb">
+              <div class="project-thumb-placeholder ph-1">
+                <span aria-hidden="true">🤖</span>
+              </div>
+            </div>
+            <div class="project-body">
+              <div class="project-meta">
+                <span class="project-tag tag-ai">ИИ-агент</span>
+                <span class="project-tag tag-web">Web</span>
+                <span class="project-year">2025</span>
+              </div>
+              <h3 class="project-title">FlowDesk — CRM с ИИ для агентства</h3>
+              <p class="project-desc">Автоматизация обработки лидов: парсинг → обогащение → CRM → email-последовательность без участия менеджера.</p>
+              <div class="project-result">→ Обработка лидов с 4 ч/день до 20 мин · экономия 90 ч/мес</div>
+              <div class="project-links">
+                <a href="#" class="project-link">Кейс →</a>
+                <a href="#" class="project-link">Live ↗</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 2 -->
+          <article class="project-card project-card--normal reveal reveal-delay-1" data-category="web">
+            <div class="project-thumb">
+              <div class="project-thumb-placeholder ph-2">
+                <span aria-hidden="true">💪</span>
+              </div>
+            </div>
+            <div class="project-body">
+              <div class="project-meta">
+                <span class="project-tag tag-web">Web</span>
+                <span class="project-year">2024</span>
+              </div>
+              <h3 class="project-title">Лендинг FitLife Studio</h3>
+              <p class="project-desc">Конверсионный лендинг для фитнес-студии с онлайн-записью и A/B тестированием.</p>
+              <div class="project-result">→ Конверсия с 1.4% до 4.1% за 45 дней</div>
+              <div class="project-links">
+                <a href="#" class="project-link">Кейс →</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 3 -->
+          <article class="project-card project-card--small reveal reveal-delay-1" data-category="ai">
+            <div class="project-thumb">
+              <div class="project-thumb-placeholder ph-3">
+                <span aria-hidden="true">💬</span>
+              </div>
+            </div>
+            <div class="project-body">
+              <div class="project-meta">
+                <span class="project-tag tag-ai">ИИ-агент</span>
+                <span class="project-year">2025</span>
+              </div>
+              <h3 class="project-title">Telegram-бот для онлайн-школы</h3>
+              <p class="project-desc">ИИ-ассистент для ответов на вопросы студентов 24/7.</p>
+              <div class="project-result">→ 300+ студентов без менеджера</div>
+              <div class="project-links">
+                <a href="#" class="project-link">Кейс →</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 4 -->
+          <article class="project-card project-card--small reveal reveal-delay-2" data-category="app">
+            <div class="project-thumb">
+              <div class="project-thumb-placeholder ph-4">
+                <span aria-hidden="true">🛒</span>
+              </div>
+            </div>
+            <div class="project-body">
+              <div class="project-meta">
+                <span class="project-tag tag-app">Приложение</span>
+                <span class="project-year">2024</span>
+              </div>
+              <h3 class="project-title">MVP маркетплейса услуг</h3>
+              <p class="project-desc">Полный стек: дизайн → разработка → деплой за 4 недели.</p>
+              <div class="project-result">→ 120 регистраций в первый день</div>
+              <div class="project-links">
+                <a href="#" class="project-link">Кейс →</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 5 -->
+          <article class="project-card project-card--normal reveal reveal-delay-2" data-category="ai">
+            <div class="project-thumb">
+              <div class="project-thumb-placeholder ph-5">
+                <span aria-hidden="true">📊</span>
+              </div>
+            </div>
+            <div class="project-body">
+              <div class="project-meta">
+                <span class="project-tag tag-ai">ИИ-агент</span>
+                <span class="project-year">2025</span>
+              </div>
+              <h3 class="project-title">AI-аутрич система для B2B</h3>
+              <p class="project-desc">Автоматизированный аутрич: обогащение данных, персонализированные письма, отслеживание ответов.</p>
+              <div class="project-result">→ × 3 reply rate · 90 ч/мес сэкономлено</div>
+              <div class="project-links">
+                <a href="#" class="project-link">Кейс →</a>
+                <a href="#" class="project-link">Демо ↗</a>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- Featured case -->
+        <div class="featured-case reveal">
+          <div class="featured-case-visual">
+            <div class="case-mock" aria-hidden="true">⚡</div>
+          </div>
+          <div class="featured-case-content">
+            <span class="label">Подробный кейс</span>
+            <h3>FlowDesk: ИИ-агент вместо менеджера по лидам</h3>
+
+            <div class="case-block">
+              <div class="case-block-title">Проблема</div>
+              <p>Агентство вручную переносило лиды из форм в CRM и отправляло первичные письма — 4 ч/день уходило на рутину.</p>
+            </div>
+
+            <div class="case-block">
+              <div class="case-block-title">Решение</div>
+              <p>Построила n8n-workflow: автопарсинг заявок → AI-обогащение данных → персонализированная email-последовательность → CRM.</p>
+            </div>
+
+            <div class="case-stats">
+              <div class="case-stat">
+                <div class="case-stat-num">92 ч</div>
+                <div class="case-stat-label">сэкономлено<br>в месяц</div>
+              </div>
+              <div class="case-stat">
+                <div class="case-stat-num">× 3.2</div>
+                <div class="case-stat-label">reply rate<br>на аутрич</div>
+              </div>
+              <div class="case-stat">
+                <div class="case-stat-num">3 нед</div>
+                <div class="case-stat-label">от старта<br>до запуска</div>
+              </div>
+            </div>
+
+            <blockquote class="case-quote">
+              «Мы думали, что нам нужен ещё один менеджер. Оказалось — ИИ-агент и три недели работы с Софьей.»
+              <br><strong>— Алексей М., CEO, Digital Agency</strong>
+            </blockquote>
+
+            <div class="case-actions">
+              <a href="#contact" class="btn btn-primary">Обсудить похожий проект</a>
+              <a href="#" class="btn btn-secondary">Смотреть демо ↗</a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ===== PROCESS ===== -->
+    <section class="section section-alt" id="process" aria-labelledby="process-title">
+      <div class="container">
+        <div class="section-header reveal" style="text-align:center; max-width:600px; margin:0 auto 60px;">
+          <span class="label">03 · Процесс</span>
+          <h2 class="section-title" id="process-title">Как мы работаем</h2>
+          <p class="section-sub" style="margin:16px auto 0;">От первого сообщения до работающего продукта — 4 прозрачных шага</p>
+        </div>
+
+        <div class="process-steps">
+          <div class="process-step reveal">
+            <div class="process-num" aria-hidden="true">01</div>
+            <h3 class="process-step-title">Discovery Call</h3>
+            <p class="process-step-desc">30-мин звонок, бесплатно. Определяем задачу, цели и подходящее решение.</p>
+            <span class="process-step-badge">Бесплатно</span>
+          </div>
+          <div class="process-step reveal reveal-delay-1">
+            <div class="process-num" aria-hidden="true">02</div>
+            <h3 class="process-step-title">Предложение и план</h3>
+            <p class="process-step-desc">Фиксированная цена и детальный план за 48 часов. Никаких скрытых расходов.</p>
+            <span class="process-step-badge">Без сюрпризов</span>
+          </div>
+          <div class="process-step reveal reveal-delay-2">
+            <div class="process-num" aria-hidden="true">03</div>
+            <h3 class="process-step-title">Разработка</h3>
+            <p class="process-step-desc">Итерации с демо раз в неделю. Вы видите прогресс и даёте обратную связь.</p>
+            <span class="process-step-badge">Вы в курсе</span>
+          </div>
+          <div class="process-step reveal reveal-delay-3">
+            <div class="process-num" aria-hidden="true">04</div>
+            <h3 class="process-step-title">Запуск</h3>
+            <p class="process-step-desc">Полная передача, документация и обучение. Опционально: поддержка.</p>
+            <span class="process-step-badge">Поддержка</span>
+          </div>
+        </div>
+
+        <div class="process-cta reveal">
+          <p>Первый шаг — бесплатный и ни к чему не обязывает.<br>Фиксированная цена фиксируется до начала работы. Никаких сюрпризов.</p>
+          <a href="#contact" class="btn btn-primary">Начать с Discovery Call →</a>
+          <p class="cta-reducer">Бесплатно · 30 минут · Без обязательств</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== ABOUT ===== -->
+    <section class="section" id="about" aria-labelledby="about-title">
+      <div class="container">
+        <div class="about-grid">
+          <div class="reveal">
+            <div class="about-photo">
+              <div class="about-photo-placeholder" aria-label="Фото Софьи Булановой">
+                👩‍💻
+              </div>
+            </div>
+            <div class="about-stats" role="list" aria-label="Краткая сводка">
+              <div class="about-stat-row" role="listitem">
+                <span class="about-stat-key">Опыт</span>
+                <span class="about-stat-val">5+ лет</span>
+              </div>
+              <div class="about-stat-row" role="listitem">
+                <span class="about-stat-key">Проекты</span>
+                <span class="about-stat-val">12+ запущенных</span>
+              </div>
+              <div class="about-stat-row" role="listitem">
+                <span class="about-stat-key">Стек</span>
+                <span class="about-stat-val">React, Next.js, Python, OpenAI, n8n</span>
+              </div>
+              <div class="about-stat-row" role="listitem">
+                <span class="about-stat-key">Языки</span>
+                <span class="about-stat-val">Русский, English</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="about-text reveal reveal-delay-2">
+            <span class="label">04 · Обо мне</span>
+            <h2 id="about-title">Привет, я Софья</h2>
+            <p>
+              Я цифровой специалист, которая проектирует и строит сайты,
+              приложения и ИИ-инструменты для бизнеса, который хочет двигаться
+              быстро и выделяться.
+            </p>
+            <p>
+              За последние 5 лет я помогла 12+ клиентам — от соло-основателей
+              до растущих команд — запустить продукты, автоматизировать процессы
+              и превратить идеи в реально работающее ПО.
+            </p>
+            <p>
+              Я верю: технологии должны упрощать жизнь, а не усложнять её.
+              Каждый проект начинается с простого вопроса: что вашему бизнесу действительно нужно?
+            </p>
+            <p>
+              Когда не строю цифровые продукты — читаю книги о дизайне
+              и слушаю подкасты про стартапы.
+            </p>
+            <a href="#contact" class="btn btn-primary">Давайте поговорим →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== TESTIMONIALS ===== -->
+    <section class="section section-alt" id="testimonials" aria-labelledby="testimonials-title">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="label">05 · Отзывы</span>
+          <h2 class="section-title" id="testimonials-title">Что говорят клиенты</h2>
+        </div>
+
+        <div class="testimonials-grid">
+          <article class="glass-card testimonial-card reveal">
+            <div class="testimonial-stars" aria-label="5 звёзд">★★★★★</div>
+            <p class="testimonial-text">
+              «У нас уходило 4 часа в день на обработку входящих заявок.
+              Софья построила автоматизацию за 3 недели — теперь это занимает
+              20 минут. Всё объяснила понятно, без IT-жаргона.»
+            </p>
+            <div class="testimonial-author">
+              <div class="testimonial-avatar" aria-hidden="true">АМ</div>
+              <div>
+                <div class="testimonial-name">Алексей Морозов</div>
+                <div class="testimonial-role">CEO, Digital Agency Pro</div>
+                <div class="testimonial-tag">ИИ-агент</div>
+              </div>
+            </div>
+          </article>
+
+          <article class="glass-card testimonial-card reveal reveal-delay-1">
+            <div class="testimonial-stars" aria-label="5 звёзд">★★★★★</div>
+            <p class="testimonial-text">
+              «Заказывала лендинг для фитнес-студии. Через месяц после запуска
+              конверсия выросла с 1.4% до 4.1% — это в три раза больше заявок
+              при том же бюджете. Работать было легко и приятно.»
+            </p>
+            <div class="testimonial-author">
+              <div class="testimonial-avatar" aria-hidden="true">МС</div>
+              <div>
+                <div class="testimonial-name">Марина Соколова</div>
+                <div class="testimonial-role">Владелица, FitLife Studio</div>
+                <div class="testimonial-tag">Веб-сайт</div>
+              </div>
+            </div>
+          </article>
+
+          <article class="glass-card testimonial-card reveal reveal-delay-2">
+            <div class="testimonial-stars" aria-label="5 звёзд">★★★★★</div>
+            <p class="testimonial-text">
+              «Нужен был MVP маркетплейса. Ожидал 3 месяца и большой бюджет —
+              Софья уложилась в 4 недели и фиксированную цену. В первый день
+              после запуска — 120 регистраций. Рекомендую.»
+            </p>
+            <div class="testimonial-author">
+              <div class="testimonial-avatar" aria-hidden="true">ДВ</div>
+              <div>
+                <div class="testimonial-name">Дмитрий Волков</div>
+                <div class="testimonial-role">Основатель, ServiceHub</div>
+                <div class="testimonial-tag">Приложение</div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== FAQ ===== -->
+    <section class="section" id="faq" aria-labelledby="faq-title">
+      <div class="container">
+        <div class="section-header reveal" style="text-align:center; max-width:600px; margin:0 auto 60px;">
+          <span class="label">06 · Вопросы</span>
+          <h2 class="section-title" id="faq-title">Часто спрашивают</h2>
+        </div>
+
+        <div class="faq-list reveal" role="list">
+          <div class="faq-item" role="listitem">
+            <button class="faq-question" aria-expanded="false">
+              Сколько стоит сайт / приложение / ИИ-агент?
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-answer" role="region">
+              <div class="faq-answer-inner">
+                Цены зависят от сложности. Ориентир: сайты от 500 $, приложения от 2 000 $, ИИ-автоматизации от 800 $. Работаю по фиксированной цене — она фиксируется до старта. Никаких сюрпризов и дополнительных счётов.
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item" role="listitem">
+            <button class="faq-question" aria-expanded="false">
+              Сколько времени займёт проект?
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-answer" role="region">
+              <div class="faq-answer-inner">
+                Лендинг — 1–2 недели. Полноценный сайт — 2–3 недели. MVP приложения — 3–6 недель. Простая ИИ-автоматизация — 1–2 недели. Точные сроки — на Discovery Call, после погружения в задачу.
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item" role="listitem">
+            <button class="faq-question" aria-expanded="false">
+              Я не разбираюсь в IT — как мы будем работать?
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-answer" role="region">
+              <div class="faq-answer-inner">
+                Вам не нужно разбираться в технологиях. Я переведу ваш запрос на язык конкретного решения и буду объяснять каждый шаг понятно. Демо раз в неделю — вы всегда в курсе прогресса.
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item" role="listitem">
+            <button class="faq-question" aria-expanded="false">
+              Что мне нужно предоставить для старта?
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-answer" role="region">
+              <div class="faq-answer-inner">
+                На старте достаточно идеи или описания задачи. Текст, логотип, ссылки на примеры — если есть, хорошо; нет — помогу разобраться в процессе.
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item" role="listitem">
+            <button class="faq-question" aria-expanded="false">
+              Что такое ИИ-агент и зачем он мне?
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-answer" role="region">
+              <div class="faq-answer-inner">
+                ИИ-агент — это программа, которая выполняет задачи автоматически: отвечает клиентам, обрабатывает данные, квалифицирует лиды, заполняет CRM. Вместо сотрудника, который делает это вручную 3–4 ч в день.
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item" role="listitem">
+            <button class="faq-question" aria-expanded="false">
+              Работаете ли с клиентами из других стран?
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-answer" role="region">
+              <div class="faq-answer-inner">
+                Да, работаю удалённо с клиентами из СНГ, Европы и США. Общение на русском или английском, оплата в удобной вам форме.
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item" role="listitem">
+            <button class="faq-question" aria-expanded="false">
+              Чем вы отличаетесь от агентства?
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-answer" role="region">
+              <div class="faq-answer-inner">
+                В агентстве ваш проект переходит между менеджером, дизайнером и разработчиком. У меня — один человек ведёт весь проект от идеи до запуска. Быстрее, дешевле и без «испорченного телефона».
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== CTA ===== -->
+    <section class="section cta-section" id="contact" aria-labelledby="cta-title">
+      <div class="container">
+        <div class="cta-inner">
+          <span class="label reveal">Готовы начать?</span>
+          <h2 class="reveal" id="cta-title">
+            Разберёмся, подходим ли<br>друг другу — 30 минут,<br>
+            <span class="gradient-text">никаких обязательств</span>
+          </h2>
+          <p class="section-sub reveal">Расскажите о проекте — я отвечу с конкретным планом в течение 24 часов</p>
+        </div>
+
+        <div class="cta-columns reveal">
+          <!-- Option 1 -->
+          <div>
+            <p class="cta-col-title">Быстрый старт</p>
+            <div class="cta-btn-wrap">
+              <a href="https://calendly.com" target="_blank" rel="noopener" class="btn btn-primary">
+                Забронировать Discovery Call →
+              </a>
+              <p class="cta-reducer">Бесплатно · 30 минут · Без обязательств</p>
+            </div>
+          </div>
+
+          <!-- Divider -->
+          <div class="cta-divider" aria-hidden="true">
+            <div class="cta-divider-line"></div>
+            <span>или</span>
+            <div class="cta-divider-line"></div>
+          </div>
+
+          <!-- Option 2 -->
+          <div>
+            <p class="cta-col-title">Написать напрямую</p>
+            <form class="cta-form" id="contactForm" novalidate aria-label="Форма обратной связи">
+              <input type="text" name="name" placeholder="Ваше имя" required aria-label="Имя" autocomplete="name" />
+              <input type="email" name="email" placeholder="Email" required aria-label="Email" autocomplete="email" />
+              <textarea name="message" placeholder="О проекте (пара строк)" rows="3" aria-label="О проекте"></textarea>
+              <button type="submit" class="btn btn-primary">Отправить →</button>
+              <p class="cta-reducer">Отвечаю в течение 24 часов в рабочие дни</p>
+            </form>
+            <div class="form-success" id="formSuccess" role="alert">
+              <p>✓ Сообщение отправлено! Отвечу в течение 24 часов.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="cta-contacts reveal">
+          Или напишите напрямую:&nbsp;
+          <a href="mailto:hello@sofiyabulanova.com">hello@sofiyabulanova.com</a>
+          &nbsp;·&nbsp;
+          <a href="https://t.me/sofiyabulanova" target="_blank" rel="noopener">@sofiyabulanova</a>
+        </div>
+
+        <div class="cta-proof reveal">
+          <span class="cta-proof-item">12+ проектов</span>
+          <span class="cta-proof-item">Фиксированные цены</span>
+          <span class="cta-proof-item">100% в срок</span>
+          <span class="cta-proof-item">Ответ за 24 ч</span>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand-name">Софья Буланова<span>.</span></div>
+          <p class="footer-brand-desc">
+            Цифровой мастер.<br>
+            Сайты · Приложения · ИИ-агенты
+          </p>
+        </div>
+        <div>
+          <div class="footer-col-title">Навигация</div>
+          <nav class="footer-links" aria-label="Навигация в подвале">
+            <a href="#services">Услуги</a>
+            <a href="#portfolio">Работы</a>
+            <a href="#about">Обо мне</a>
+            <a href="#contact">Контакт</a>
+          </nav>
+        </div>
+        <div>
+          <div class="footer-col-title">Контакты</div>
+          <div class="footer-links">
+            <a href="mailto:hello@sofiyabulanova.com">hello@sofiyabulanova.com</a>
+            <a href="https://t.me/sofiyabulanova" target="_blank" rel="noopener">Telegram</a>
+            <a href="https://github.com" target="_blank" rel="noopener">GitHub</a>
+            <a href="https://linkedin.com" target="_blank" rel="noopener">LinkedIn</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p class="footer-copy">© 2026 Софья Буланова. Все права защищены.</p>
+        <div class="footer-social" aria-label="Социальные сети">
+          <a href="https://github.com" target="_blank" rel="noopener" aria-label="GitHub">⌨</a>
+          <a href="https://linkedin.com" target="_blank" rel="noopener" aria-label="LinkedIn">in</a>
+          <a href="https://t.me/sofiyabulanova" target="_blank" rel="noopener" aria-label="Telegram">✈</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scroll to top -->
+  <button class="scroll-top" id="scrollTopBtn" aria-label="Наверх">↑</button>
+
+  <!-- ===== JAVASCRIPT ===== -->
+  <script>
+    // ─── Navbar scroll effect ────────────────────────────────────────────────
+    const navbar = document.getElementById('navbar');
+    const gridOverlay = document.getElementById('gridOverlay');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 40) {
+        navbar.classList.add('scrolled');
+        gridOverlay.style.opacity = '1';
+      } else {
+        navbar.classList.remove('scrolled');
+        gridOverlay.style.opacity = '0';
+      }
+    }, { passive: true });
+
+    // ─── Burger menu ─────────────────────────────────────────────────────────
+    const burgerBtn = document.getElementById('burgerBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    burgerBtn.addEventListener('click', () => {
+      const isOpen = burgerBtn.classList.toggle('open');
+      mobileMenu.classList.toggle('open');
+      burgerBtn.setAttribute('aria-expanded', isOpen);
+      document.body.style.overflow = isOpen ? 'hidden' : '';
+    });
+    document.querySelectorAll('.mobile-link, .nav-mobile .btn').forEach(link => {
+      link.addEventListener('click', () => {
+        burgerBtn.classList.remove('open');
+        mobileMenu.classList.remove('open');
+        burgerBtn.setAttribute('aria-expanded', 'false');
+        document.body.style.overflow = '';
+      });
+    });
+
+    // ─── Scroll reveal ────────────────────────────────────────────────────────
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1, rootMargin: '0px 0px -60px 0px' });
+
+    document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+    // ─── Counter animation ────────────────────────────────────────────────────
+    function animateCounter(el, target, duration = 1200) {
+      const start = performance.now();
+      const update = (now) => {
+        const elapsed = now - start;
+        const progress = Math.min(elapsed / duration, 1);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        el.textContent = Math.floor(eased * target) + '+';
+        if (progress < 1) requestAnimationFrame(update);
+        else el.textContent = target + '+';
+      };
+      requestAnimationFrame(update);
+    }
+
+    const counterObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const el = entry.target;
+          const target = parseInt(el.dataset.count);
+          if (!isNaN(target)) animateCounter(el, target);
+          counterObserver.unobserve(el);
+        }
+      });
+    }, { threshold: 0.5 });
+
+    document.querySelectorAll('[data-count]').forEach(el => counterObserver.observe(el));
+
+    // ─── Portfolio filter ─────────────────────────────────────────────────────
+    const filterTabs = document.querySelectorAll('.filter-tab');
+    const projectCards = document.querySelectorAll('#projectsGrid .project-card');
+
+    filterTabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        filterTabs.forEach(t => { t.classList.remove('active'); t.setAttribute('aria-selected', 'false'); });
+        tab.classList.add('active');
+        tab.setAttribute('aria-selected', 'true');
+
+        const filter = tab.dataset.filter;
+        projectCards.forEach(card => {
+          const cats = card.dataset.category || '';
+          const show = filter === 'all' || cats.includes(filter);
+          card.style.transition = 'opacity 0.3s, transform 0.3s';
+          if (show) {
+            card.style.opacity = '1';
+            card.style.transform = '';
+            card.style.display = 'flex';
+          } else {
+            card.style.opacity = '0';
+            card.style.transform = 'scale(0.96)';
+            setTimeout(() => {
+              if (!cats.includes(filter) && filter !== 'all') card.style.display = 'none';
+            }, 300);
+          }
+        });
+      });
+    });
+
+    // ─── FAQ accordion ────────────────────────────────────────────────────────
+    document.querySelectorAll('.faq-question').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const item = btn.closest('.faq-item');
+        const isOpen = item.classList.contains('open');
+
+        // Close all
+        document.querySelectorAll('.faq-item.open').forEach(el => {
+          el.classList.remove('open');
+          el.querySelector('.faq-question').setAttribute('aria-expanded', 'false');
+        });
+
+        // Open clicked (if was closed)
+        if (!isOpen) {
+          item.classList.add('open');
+          btn.setAttribute('aria-expanded', 'true');
+        }
+      });
+    });
+
+    // ─── Contact form ─────────────────────────────────────────────────────────
+    const contactForm = document.getElementById('contactForm');
+    const formSuccess = document.getElementById('formSuccess');
+
+    contactForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = contactForm.querySelector('[name="name"]').value.trim();
+      const email = contactForm.querySelector('[name="email"]').value.trim();
+
+      if (!name || !email) {
+        contactForm.querySelector('[name="name"]').style.borderColor = !name ? '#ff4d4d' : '';
+        contactForm.querySelector('[name="email"]').style.borderColor = !email ? '#ff4d4d' : '';
+        return;
+      }
+
+      // Simulate send
+      const btn = contactForm.querySelector('button[type="submit"]');
+      btn.textContent = 'Отправка...';
+      btn.disabled = true;
+
+      setTimeout(() => {
+        contactForm.style.display = 'none';
+        formSuccess.style.display = 'block';
+      }, 900);
+    });
+
+    // ─── Scroll to top ────────────────────────────────────────────────────────
+    const scrollTopBtn = document.getElementById('scrollTopBtn');
+    window.addEventListener('scroll', () => {
+      scrollTopBtn.classList.toggle('visible', window.scrollY > 500);
+    }, { passive: true });
+    scrollTopBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+    // ─── Smooth anchor navigation ─────────────────────────────────────────────
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', (e) => {
+        const href = anchor.getAttribute('href');
+        if (href === '#') return;
+        const target = document.querySelector(href);
+        if (target) {
+          e.preventDefault();
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    });
+
+    // ─── Subtle card tilt on hover (desktop only) ─────────────────────────────
+    if (window.matchMedia('(hover: hover)').matches) {
+      document.querySelectorAll('.glass-card').forEach(card => {
+        card.addEventListener('mousemove', (e) => {
+          const rect = card.getBoundingClientRect();
+          const x = (e.clientX - rect.left) / rect.width - 0.5;
+          const y = (e.clientY - rect.top)  / rect.height - 0.5;
+          card.style.transform = `translateY(-5px) rotateX(${-y * 5}deg) rotateY(${x * 5}deg)`;
+        });
+        card.addEventListener('mouseleave', () => {
+          card.style.transform = '';
+        });
+      });
+    }
+  </script>
+
+</body>
+</html>
