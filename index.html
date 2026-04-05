@@ -1448,6 +1448,9 @@
 
         <div class="reveal reveal-delay-2">
           <form class="contact-form" id="contactForm">
+            <input type="hidden" name="access_key" value="e1e0f2dd-edd6-4616-a419-bdecd5fd0d4d" />
+            <input type="hidden" name="subject" value="Новое сообщение с лендинга" />
+            <input type="hidden" name="from_name" value="Лендинг Софьи Булановой" />
             <div class="form-group">
               <label class="form-label" for="fname">Ваше имя</label>
               <input class="form-input" type="text" id="fname" name="name" placeholder="Иван Иванов" required />
@@ -1460,7 +1463,7 @@
               <label class="form-label" for="fmessage">Расскажите о задаче</label>
               <textarea class="form-input" id="fmessage" name="message" rows="5" placeholder="Что нужно сделать? Какие сроки и бюджет?" required></textarea>
             </div>
-            <button type="submit" class="form-submit">Отправить сообщение →</button>
+            <button type="submit" class="form-submit" id="formBtn">Отправить сообщение →</button>
           </form>
           <div class="form-success" id="formSuccess">
             <p>Сообщение отправлено.<br>Я отвечу в течение 24 часов.</p>
@@ -1555,10 +1558,31 @@
     scrollTopBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
 
     // ===== FORM =====
-    document.getElementById('contactForm').addEventListener('submit', function(e) {
+    document.getElementById('contactForm').addEventListener('submit', async function(e) {
       e.preventDefault();
-      this.style.display = 'none';
-      document.getElementById('formSuccess').style.display = 'block';
+      const btn = document.getElementById('formBtn');
+      btn.textContent = 'Отправляю...';
+      btn.disabled = true;
+
+      const data = Object.fromEntries(new FormData(this));
+      try {
+        const res = await fetch('https://api.web3forms.com/submit', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          body: JSON.stringify(data)
+        });
+        const json = await res.json();
+        if (json.success) {
+          this.style.display = 'none';
+          document.getElementById('formSuccess').style.display = 'block';
+        } else {
+          btn.textContent = 'Ошибка, попробуйте ещё раз';
+          btn.disabled = false;
+        }
+      } catch {
+        btn.textContent = 'Ошибка сети, попробуйте ещё раз';
+        btn.disabled = false;
+      }
     });
   </script>
 </body>
